@@ -1,0 +1,11 @@
+Apex Client 0.5.0-alpha — build-fix source bundle
+
+Updated:
+- ApexClient.java: Minecraft 1.21.11 Boat package and Identifier class.
+- ApexHud.java: ResourceLocation renamed to Identifier for 1.21.11 official Mojang mappings.
+- ApexClientScreen.java: new MouseButtonEvent mouseClicked signature and event coordinate/button access.
+- build.gradle: added Fabric Maven repository for Fabric Loader and Fabric API resolution.
+- .github/workflows/build.yml: explicitly provisions Gradle 9.9.3 and includes workflow changes in push triggers.
+
+Not claimed:
+- This source bundle has not been compiled here. The GitHub Actions run is still required to confirm compilation and expose any subsequent errors.

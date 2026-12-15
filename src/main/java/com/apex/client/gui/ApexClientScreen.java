@@ -5,6 +5,7 @@ import com.apex.client.module.Module;
 import com.apex.client.module.ModuleCategory;
 import com.apex.client.module.ModuleRegistry;
 import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.input.MouseButtonEvent;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.network.chat.Component;
 import org.lwjgl.glfw.GLFW;
@@ -88,8 +89,12 @@ public final class ApexClientScreen extends Screen {
     }
 
     @Override
-    public boolean mouseClicked(double mouseX, double mouseY, int button) {
-        if (button != GLFW.GLFW_MOUSE_BUTTON_LEFT) return super.mouseClicked(mouseX, mouseY, button);
+    public boolean mouseClicked(MouseButtonEvent event, boolean doubleClick) {
+        double mouseX = event.x();
+        double mouseY = event.y();
+        if (event.button() != GLFW.GLFW_MOUSE_BUTTON_LEFT) {
+            return super.mouseClicked(event, doubleClick);
+        }
         int sx = panelX + 16, sy = panelY + 70;
         for (ModuleCategory category : ModuleCategory.values()) {
             if (inside(mouseX, mouseY, sx, sy, 132, 30)) { selected = category; return true; }
@@ -131,7 +136,7 @@ public final class ApexClientScreen extends Screen {
                 if (bx > panelX + panelW - 110) break;
             }
         }
-        return super.mouseClicked(mouseX, mouseY, button);
+        return super.mouseClicked(event, doubleClick);
     }
 
     @Override

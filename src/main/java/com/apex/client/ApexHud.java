@@ -4,14 +4,14 @@ import com.apex.client.module.Module;
 import com.apex.client.module.ModuleRegistry;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.fabricmc.fabric.api.client.rendering.v1.hud.HudElementRegistry;
 
 public final class ApexHud {
     private ApexHud() {}
 
     public static void register() {
-        HudElementRegistry.addLast(ResourceLocation.fromNamespaceAndPath("apex", "active_modules"), ApexHud::render);
+        HudElementRegistry.addLast(Identifier.fromNamespaceAndPath("apex", "active_modules"), ApexHud::render);
     }
 
     private static void render(GuiGraphics graphics, net.minecraft.client.DeltaTracker tickCounter) {
