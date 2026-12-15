@@ -1,0 +1,9 @@
+Apex Client 0.6.7-alpha
+
+- Faster Block ESP scanning: palette-prefiltered 16x16x16 sections, nearest-first progressive results.
+- 128-block maximum remains available; loaded chunks only.
+- Block Lines toggle and tracers color-matched to outlines, including Rainbow mode. Enable Tracers in Visuals as well.
+- Through-wall line pipeline inherits vanilla 1.21.11 line shader, uniforms, and line-width vertex format, overriding only depth testing.
+- Freecam retained (F6).
+- Rounder GUI surfaces and damped spring click animation; module descriptions keep space from toggles.
+- Existing no-blur screen behavior, selectable block registry, and saved config preserved.

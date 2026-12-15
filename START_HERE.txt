@@ -1,0 +1,12 @@
+APEX CLIENT 0.4.0-ALPHA
+
+Minecraft Java 1.21.11 / Fabric / Java 21
+
+1. Upload the extracted project contents to your GitHub repository.
+2. Keep build.gradle, settings.gradle, gradle.properties, src/, and .github/ at the repository root.
+3. Commit and push to main.
+4. Open Actions and download the successful apex-client-0.4.0-alpha-1.21.11 artifact.
+5. Extract the artifact ZIP and place the mod JAR in your Fabric instance's mods folder.
+6. Press Right Shift in-game to open the menu.
+
+No full Gradle build was run in the authoring environment.
