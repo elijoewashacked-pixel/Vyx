@@ -1,0 +1,15 @@
+Apex Client 0.6.4-alpha — Block ESP selector update
+
+Changes:
+- Added a dedicated Block ESP category/tab in the Apex GUI.
+- Moved the Block ESP module toggle into that tab, leaving the Visuals tab less cluttered.
+- Replaced the hard-coded seven-item block picker with a live BuiltInRegistries.BLOCK catalog.
+- The picker lists every registered non-air block from vanilla and installed mods.
+- Added an in-tab search field, up to 15 entries per page (adapting to shorter screens), previous/next controls, and mouse-wheel page navigation.
+- Added per-block selection toggles, selected-count feedback, and retained color, outline-width, and render-distance controls.
+- Uses the existing selectedBlocks configuration array; selected IDs continue to save and load through ClientConfig.
+- Kept the custom no-blur screen rendering and RGB outline styling.
+
+Build status:
+- Source/ZIP structure can be checked here, but Gradle is not installed in this environment.
+- Run the GitHub Actions Gradle build and test the Block ESP tab in Minecraft 1.21.11 before treating the update as verified.

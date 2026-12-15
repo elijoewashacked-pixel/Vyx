@@ -1,11 +1,23 @@
-Apex Client 0.5.0-alpha — build-fix source bundle
+Apex Client 0.6.2-alpha — module implementation update
 
-Updated:
-- ApexClient.java: Minecraft 1.21.11 Boat package and Identifier class.
-- ApexHud.java: ResourceLocation renamed to Identifier for 1.21.11 official Mojang mappings.
-- ApexClientScreen.java: new MouseButtonEvent mouseClicked signature and event coordinate/button access.
-- build.gradle: added Fabric Maven repository for Fabric Loader and Fabric API resolution.
-- .github/workflows/build.yml: explicitly provisions Gradle 9.9.3 and includes workflow changes in push triggers.
+This source update replaces placeholder-only module entries with client tick handlers, world-render overlays (including a no-depth-test pipeline for through-wall ESP lines), and mixins for item-use slowdown, full-vector velocity scaling, fast place, fast break cooldown, and client exhaustion. The GUI remains a no-blur custom screen.
 
-Not claimed:
-- This source bundle has not been compiled here. The GitHub Actions run is still required to confirm compilation and expose any subsequent errors.
+The project targets Minecraft 1.21.11 / Java 21 / Fabric API 0.141.7+1.21.11.
+
+Important: this is a client-side mod. Multiplayer servers remain authoritative and can reject or correct many movement, combat, reach, mining, hunger, and interaction changes. Xray is outline-based ore highlighting, not transparent-world rendering.
+
+Build validation: the environment has no Gradle installation or Minecraft/Fabric dependency cache. Source and archive checks were performed, but compilation and in-game testing have NOT been performed. Run the included GitHub Actions build and test the resulting JAR before treating it as stable.
+
+GUI update: animated RGB rainbow outlines and soft glow passes have been added to the main panel, header, category tabs, module cards, and toggles. The effect is drawn with GuiGraphics fills and does not invoke Minecraft screen blur.
+
+
+Build fix for 0.6.2-alpha
+- Removed the standalone Sponge Mixin annotationProcessor. It was invoking the generic MCP/SRG obfuscation processor, which did not have Fabric's official Mojang-to-runtime mapping service and caused the three reported compile errors.
+- Removed the legacy loom.mixin/refmap configuration. Loom 1.12+ uses TinyRemapper for mixin target remapping by default; a refmap is not required for this setup.
+- Removed the refmap entry from apex.mixins.json to match the TinyRemapper flow. The mixin target names themselves were retained because they exist in the 1.21.11 official mappings.
+
+
+0.6.3-alpha rendering crash fix:
+- Populate the LINE_WIDTH vertex attribute for both endpoints of every ESP/tracer/block outline line.
+- Removed the previous attempt to set line width on the consumer before submitting vertices.
+- This addresses Minecraft 1.21.11: IllegalStateException: Missing elements in vertex: LineWidth.

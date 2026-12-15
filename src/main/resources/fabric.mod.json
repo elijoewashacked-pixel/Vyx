@@ -6,6 +6,7 @@
   "description": "A configurable modular Fabric client for Minecraft 1.21.11.",
   "environment": "client",
   "entrypoints": { "client": ["com.apex.client.ApexClient"] },
+  "mixins": ["apex.mixins.json"],
   "depends": {
     "fabricloader": ">=0.18.1",
     "minecraft": "1.21.11",

@@ -30,6 +30,24 @@ public final class ClientConfig {
             root.addProperty("renderDistance", ModuleRegistry.renderDistance);
             root.addProperty("triggerDelayMin", ModuleRegistry.triggerDelayMin);
             root.addProperty("triggerDelayMax", ModuleRegistry.triggerDelayMax);
+            root.addProperty("containerEspColor", ModuleRegistry.containerEspColor);
+            root.addProperty("speedMultiplier", ModuleRegistry.speedMultiplier);
+            root.addProperty("highJumpVelocity", ModuleRegistry.highJumpVelocity);
+            root.addProperty("flySpeed", ModuleRegistry.flySpeed);
+            root.addProperty("noSlowMultiplier", ModuleRegistry.noSlowMultiplier);
+            root.addProperty("velocityMultiplier", ModuleRegistry.velocityMultiplier);
+            root.addProperty("reachDistance", ModuleRegistry.reachDistance);
+            root.addProperty("auraRange", ModuleRegistry.auraRange);
+            root.addProperty("auraDelayTicks", ModuleRegistry.auraDelayTicks);
+            root.addProperty("autoClickerDelayTicks", ModuleRegistry.autoClickerDelayTicks);
+            root.addProperty("attackCooldownThreshold", ModuleRegistry.attackCooldownThreshold);
+            root.addProperty("aimAssistStrength", ModuleRegistry.aimAssistStrength);
+            root.addProperty("aimAssistFov", ModuleRegistry.aimAssistFov);
+            root.addProperty("aimAssistRange", ModuleRegistry.aimAssistRange);
+            root.addProperty("hudAccentColor", ModuleRegistry.hudAccentColor);
+            root.addProperty("hudStyle", ModuleRegistry.hudStyle);
+            root.addProperty("hudAnimations", ModuleRegistry.hudAnimations);
+            root.addProperty("fullbrightGamma", ModuleRegistry.fullbrightGamma);
             root.add("selectedBlocks", GSON.toJsonTree(ModuleRegistry.selectedBlocks));
             Files.writeString(FILE, GSON.toJson(root));
         } catch (IOException exception) {
@@ -51,6 +69,33 @@ public final class ClientConfig {
             if (root.has("renderDistance")) ModuleRegistry.renderDistance = root.get("renderDistance").getAsInt();
             if (root.has("triggerDelayMin")) ModuleRegistry.triggerDelayMin = root.get("triggerDelayMin").getAsInt();
             if (root.has("triggerDelayMax")) ModuleRegistry.triggerDelayMax = root.get("triggerDelayMax").getAsInt();
+            if (root.has("containerEspColor")) ModuleRegistry.containerEspColor = root.get("containerEspColor").getAsInt();
+            if (root.has("speedMultiplier")) ModuleRegistry.speedMultiplier = root.get("speedMultiplier").getAsFloat();
+            if (root.has("highJumpVelocity")) ModuleRegistry.highJumpVelocity = root.get("highJumpVelocity").getAsDouble();
+            if (root.has("flySpeed")) ModuleRegistry.flySpeed = root.get("flySpeed").getAsFloat();
+            if (root.has("noSlowMultiplier")) ModuleRegistry.noSlowMultiplier = root.get("noSlowMultiplier").getAsFloat();
+            if (root.has("velocityMultiplier")) ModuleRegistry.velocityMultiplier = root.get("velocityMultiplier").getAsFloat();
+            if (root.has("reachDistance")) ModuleRegistry.reachDistance = root.get("reachDistance").getAsDouble();
+            if (root.has("auraRange")) ModuleRegistry.auraRange = root.get("auraRange").getAsDouble();
+            if (root.has("auraDelayTicks")) ModuleRegistry.auraDelayTicks = root.get("auraDelayTicks").getAsInt();
+            if (root.has("autoClickerDelayTicks")) ModuleRegistry.autoClickerDelayTicks = root.get("autoClickerDelayTicks").getAsInt();
+            if (root.has("attackCooldownThreshold")) ModuleRegistry.attackCooldownThreshold = root.get("attackCooldownThreshold").getAsFloat();
+            if (root.has("aimAssistStrength")) ModuleRegistry.aimAssistStrength = root.get("aimAssistStrength").getAsFloat();
+            if (root.has("aimAssistFov")) ModuleRegistry.aimAssistFov = root.get("aimAssistFov").getAsFloat();
+            if (root.has("aimAssistRange")) ModuleRegistry.aimAssistRange = root.get("aimAssistRange").getAsDouble();
+            if (root.has("hudAccentColor")) ModuleRegistry.hudAccentColor = root.get("hudAccentColor").getAsInt();
+            if (root.has("hudStyle")) ModuleRegistry.hudStyle = root.get("hudStyle").getAsInt();
+            if (root.has("hudAnimations")) ModuleRegistry.hudAnimations = root.get("hudAnimations").getAsBoolean();
+            if (root.has("fullbrightGamma")) ModuleRegistry.fullbrightGamma = root.get("fullbrightGamma").getAsDouble();
+
+            // Sanitize persisted values, including older configs that used the stronger
+            // pre-smoothing aim-assist default.
+            ModuleRegistry.hudStyle = Math.max(0, Math.min(3, ModuleRegistry.hudStyle));
+            ModuleRegistry.aimAssistStrength = Math.max(0.025f, Math.min(0.09f, ModuleRegistry.aimAssistStrength));
+            ModuleRegistry.fullbrightGamma = Math.max(1.0, Math.min(15.0, ModuleRegistry.fullbrightGamma));
+            ModuleRegistry.triggerDelayMin = Math.max(1, Math.min(20, ModuleRegistry.triggerDelayMin));
+            ModuleRegistry.triggerDelayMax = Math.max(ModuleRegistry.triggerDelayMin,
+                    Math.min(20, ModuleRegistry.triggerDelayMax));
             if (root.has("selectedBlocks")) {
                 ModuleRegistry.selectedBlocks.clear();
                 root.getAsJsonArray("selectedBlocks").forEach(v -> ModuleRegistry.selectedBlocks.add(v.getAsString()));

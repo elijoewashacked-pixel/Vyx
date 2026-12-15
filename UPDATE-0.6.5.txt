@@ -1,0 +1,18 @@
+Apex Client 0.6.5-alpha
+
+HUD
+- Added animated active-module HUD with Sleek, Minimal, Neon, and Compact styles.
+- Added Customize tab with eight accent colors and animation on/off control.
+- HUD style, accent color, and animation preference persist through ClientConfig.
+
+Visuals
+- Tracers now draw camera-to-center lines for cached Block ESP, Xray, and Container ESP targets in addition to living entities.
+- Fullbright now uses extended gamma (8x to 15x) through a dedicated OptionInstance accessor, bypassing the vanilla brightness slider's normal value range. Prior gamma is restored when Fullbright is disabled or the player/world state is restored. Shader packs may override gamma-based lighting.
+
+Aim Assist and TriggerBot
+- Aim Assist default gain reduced to 0.075, with a maximum 2.0-degree yaw and 1.25-degree pitch change per client tick. Configured gain range is clamped to 0.025-0.09.
+- TriggerBot verifies line of sight and normal attack cooldown, clamps test delays to 1-20 ticks, uses a deterministic midpoint interval for repeatable runs, and won't double-attack on a tick already handled by another combat module.
+- Added Combat-tab delay presets (1, 2, 3, 1–3, 2–4, and 3–5 ticks) so the test cadence can be changed without editing the config file. No anti-cheat evasion logic was added.
+
+Build
+- Minecraft 1.21.11 / Fabric / Java 21. Gradle and in-game tests are still required.
