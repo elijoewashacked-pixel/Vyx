@@ -1,4 +1,4 @@
-# Apex Client 0.5.0-alpha
+# Apex Client 0.5.1-alpha
 
 Reconstructed editable Fabric client project based on the supplied `apex-0.4.0-alpha.jar`.
 
